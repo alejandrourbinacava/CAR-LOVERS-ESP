@@ -4,7 +4,7 @@
 // ============================================================
 import React from "react";
 import { AbsoluteFill, useCurrentFrame, useVideoConfig, interpolate, spring } from "remotion";
-import { FONT_KICKER, FONT_DISPLAY } from "../theme";
+import { FONT_KICKER, FONT_DISPLAY, ACCENT } from "../theme";
 
 export const RankBadge: React.FC<{ rank: string; label: string }> = ({ rank, label }) => {
   const frame = useCurrentFrame();
@@ -17,7 +17,7 @@ export const RankBadge: React.FC<{ rank: string; label: string }> = ({ rank, lab
     <AbsoluteFill style={{ pointerEvents: "none" }}>
       <div style={{ position: "absolute", left: 40, top: 26, display: "flex", alignItems: "stretch", height: 46, transform: `translateX(${x}px)`, opacity: out, boxShadow: "0 6px 18px rgba(0,0,0,0.45)" }}>
         {rank ? (
-          <div style={{ background: "#FFD400", color: "#111", fontFamily: FONT_DISPLAY, fontSize: 34, padding: "0 14px", display: "flex", alignItems: "center", minWidth: 46, justifyContent: "center" }}>
+          <div style={{ background: ACCENT, color: "#111", fontFamily: FONT_DISPLAY, fontSize: 34, padding: "0 14px", display: "flex", alignItems: "center", minWidth: 46, justifyContent: "center" }}>
             {rank}
           </div>
         ) : null}
@@ -33,7 +33,7 @@ export const RankBadge: React.FC<{ rank: string; label: string }> = ({ rank, lab
             display: "flex",
             alignItems: "center",
             whiteSpace: "nowrap",
-            borderLeft: "3px solid #FFD400",
+            borderLeft: `3px solid ${ACCENT}`,
           }}
         >
           {label}

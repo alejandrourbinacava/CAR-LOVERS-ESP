@@ -5,6 +5,7 @@
 // coherencia de marca al canal.
 // ============================================================
 
+import { videoConfig } from "./config";
 import { loadFont as loadAnton } from "@remotion/google-fonts/Anton";
 import { loadFont as loadInter } from "@remotion/google-fonts/Inter";
 import { loadFont as loadOswald } from "@remotion/google-fonts/Oswald";
@@ -28,10 +29,14 @@ export const FONT_LABEL = loadBarlow("normal", {
 // Montserrat cursiva extra-gorda: texto cinético amarillo de fichas y capítulos
 export const FONT_KINETIC = loadMontserrat("italic", { weights: ["800", "900"] }).fontFamily;
 
+// Acento por vídeo (cfg ACCENT -> videoConfig.accent); por defecto el amarillo firma
+export const ACCENT: string = ((videoConfig as unknown as { accent?: string }).accent) || "#FFD400";
+export const accentA = (a: number) => hexA(ACCENT, a);
+
 // Paleta unificada
 export const COLORS = {
   // Acentos
-  yellow: "#FFD400", // amarillo firma tipo Vox
+  yellow: ACCENT, // acento del vídeo (amarillo firma por defecto)
   cyan: "#25E3EA", // teal frio (highlight Magnate)
   orange: "#FF7A2F", // naranja calido (teal-orange)
   red: "#FF3B57", // alerta / peor valor

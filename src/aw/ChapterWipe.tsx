@@ -6,7 +6,7 @@ import React from "react";
 import { AbsoluteFill, Audio, staticFile, useCurrentFrame, useVideoConfig, interpolate } from "remotion";
 import { GridBG } from "./GridBG";
 import { KText } from "./KText";
-import { FONT_KINETIC } from "../theme";
+import { FONT_KINETIC, ACCENT } from "../theme";
 
 export const ChapterWipe: React.FC<{ n: number; label: string; rank?: string; lang?: "es" | "en" }> = ({ n, label, rank, lang = "es" }) => {
   const frame = useCurrentFrame();
@@ -41,7 +41,7 @@ export const ChapterWipe: React.FC<{ n: number; label: string; rank?: string; la
               fontWeight: 900,
               fontSize: 230,
               lineHeight: 0.9,
-              color: "#FFD400",
+              color: ACCENT,
               textShadow: "0 10px 40px rgba(0,0,0,0.6)",
               transform: `scale(${interpolate(frame, [4, 14], [1.6, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })})`,
               opacity: interpolate(frame, [4, 10], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }),

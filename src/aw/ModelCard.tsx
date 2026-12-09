@@ -11,7 +11,7 @@ import React from "react";
 import { AbsoluteFill, Audio, Img, Sequence, staticFile, useCurrentFrame, useVideoConfig, spring, interpolate } from "remotion";
 import { GridBG } from "./GridBG";
 import { KText } from "./KText";
-import { FONT_KINETIC, FONT_UI } from "../theme";
+import { FONT_KINETIC, FONT_UI, ACCENT } from "../theme";
 
 export const ModelCard: React.FC<{
   name: string;
@@ -87,7 +87,7 @@ export const ModelCard: React.FC<{
             style={{
               height: 8,
               borderRadius: 4,
-              background: "#FFD400",
+              background: ACCENT,
               width: interpolate(spring({ frame: frame - 14, fps, config: { damping: 200 } }), [0, 1], [0, 420]),
             }}
           />
@@ -106,7 +106,7 @@ export const ModelCard: React.FC<{
                   letterSpacing: 1,
                   textShadow: "0 4px 18px rgba(0,0,0,0.8)",
                   padding: "8px 22px",
-                  borderLeft: "8px solid #FFD400",
+                  borderLeft: `8px solid ${ACCENT}`,
                   background: "rgba(255,255,255,0.06)",
                   transform: `translateX(${interpolate(p, [0, 1], [-dir * 220, 0])}px)`,
                   opacity: interpolate(p, [0, 0.5], [0, 1], { extrapolateRight: "clamp" }),

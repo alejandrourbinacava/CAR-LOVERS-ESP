@@ -11,7 +11,7 @@ import {
   spring,
   interpolate,
 } from "remotion";
-import { FONT_DISPLAY } from "../theme";
+import { FONT_DISPLAY, ACCENT } from "../theme";
 
 export const Caption: React.FC<{ text: string }> = ({ text }) => {
   const frame = useCurrentFrame();
@@ -46,7 +46,7 @@ export const Caption: React.FC<{ text: string }> = ({ text }) => {
         style={{
           transform: `scale(${scale})`,
           background: "rgba(0,0,0,0.42)",
-          borderBottom: "5px solid #FFD400",
+          borderBottom: `5px solid ${ACCENT}`,
           padding: "14px 34px",
           borderRadius: 4,
           backdropFilter: "blur(2px)",

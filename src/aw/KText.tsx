@@ -5,7 +5,7 @@
 // ============================================================
 import React from "react";
 import { useCurrentFrame, useVideoConfig, spring, interpolate } from "remotion";
-import { FONT_KINETIC } from "../theme";
+import { FONT_KINETIC, ACCENT } from "../theme";
 
 export const KText: React.FC<{
   text: string;
@@ -15,7 +15,7 @@ export const KText: React.FC<{
   stagger?: number; // frames entre palabras
   outAt?: number; // frame (de la secuencia) en que empieza a salir; por defecto los últimos 10
   align?: "left" | "center" | "right";
-}> = ({ text, size = 110, color = "#FFD400", delay = 0, stagger = 4, outAt, align = "center" }) => {
+}> = ({ text, size = 110, color = ACCENT, delay = 0, stagger = 4, outAt, align = "center" }) => {
   const frame = useCurrentFrame();
   const { fps, durationInFrames } = useVideoConfig();
   const words = text.split(/\s+/).filter(Boolean);

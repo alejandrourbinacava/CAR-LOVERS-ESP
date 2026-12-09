@@ -4,8 +4,9 @@
 // ============================================================
 import React from "react";
 import { AbsoluteFill, useCurrentFrame } from "remotion";
+import { accentA } from "../theme";
 
-export const GridBG: React.FC<{ speed?: number; glow?: string }> = ({ speed = 1, glow = "rgba(255,212,0,0.10)" }) => {
+export const GridBG: React.FC<{ speed?: number; glow?: string }> = ({ speed = 1, glow = accentA(0.10) }) => {
   const frame = useCurrentFrame();
   const off = (frame * 1.1 * speed) % 90;
   const pulse = 0.75 + 0.25 * Math.sin(frame / 18);

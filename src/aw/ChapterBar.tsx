@@ -6,7 +6,7 @@
 
 import React from "react";
 import { AbsoluteFill, useCurrentFrame, useVideoConfig, interpolate } from "remotion";
-import { FONT_KICKER, COLORS } from "../theme";
+import { FONT_KICKER, COLORS, accentA } from "../theme";
 import { Chapter } from "../config";
 
 export const ChapterBar: React.FC<{ chapters: Chapter[]; total: number }> = ({
@@ -30,7 +30,7 @@ export const ChapterBar: React.FC<{ chapters: Chapter[]; total: number }> = ({
     <AbsoluteFill style={{ pointerEvents: "none" }}>
       {/* Barra */}
       <div style={{ position: "absolute", left: 0, right: 0, top: 0, height: 9, background: "rgba(255,255,255,0.12)" }}>
-        <div style={{ width: `${pct}%`, height: "100%", background: COLORS.yellow, boxShadow: "0 0 14px rgba(255,212,0,0.7)" }} />
+        <div style={{ width: `${pct}%`, height: "100%", background: COLORS.yellow, boxShadow: `0 0 14px ${accentA(0.7)}` }} />
         {chapters.map((c, i) => (
           <div
             key={i}

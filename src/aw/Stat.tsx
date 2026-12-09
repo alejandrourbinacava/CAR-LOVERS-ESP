@@ -14,7 +14,7 @@ import {
   Audio,
   staticFile,
 } from "remotion";
-import { FONT_DISPLAY, FONT_KICKER } from "../theme";
+import { FONT_DISPLAY, FONT_KICKER, ACCENT } from "../theme";
 
 
 // Cuenta hacia arriba cada numero del dato (no anima años tipo 2010).
@@ -92,7 +92,7 @@ export const Stat: React.FC<{ value: string; sub: string; algo?: boolean; lang?:
             fontFamily: FONT_DISPLAY,
             fontSize: 210,
             lineHeight: 0.9,
-            color: "#FFD400",
+            color: ACCENT,
             textShadow: "0 6px 30px rgba(0,0,0,0.7)",
           }}
         >
@@ -102,7 +102,7 @@ export const Stat: React.FC<{ value: string; sub: string; algo?: boolean; lang?:
           style={{
             height: 8,
             width: `${interpolate(underline, [0, 1], [0, 340])}px`,
-            background: "#FFD400",
+            background: ACCENT,
             borderRadius: 4,
             margin: "10px 0 14px",
           }}

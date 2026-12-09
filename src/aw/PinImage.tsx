@@ -14,6 +14,7 @@ import {
   spring,
   interpolate,
 } from "remotion";
+import { ACCENT } from "../theme";
 
 const GRID =
   "linear-gradient(rgba(255,255,255,0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.06) 1px, transparent 1px)";
@@ -72,7 +73,7 @@ const Chip: React.FC<{ text: string }> = ({ text }) => (
       position: "absolute",
       left: 22,
       top: 22,
-      background: "#FFD400",
+      background: ACCENT,
       color: "#0A0E1A",
       fontFamily: "Arial Black, Arial, sans-serif",
       fontWeight: 900,

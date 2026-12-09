@@ -5,6 +5,7 @@
 // ============================================================
 import React from "react";
 import { AbsoluteFill, useCurrentFrame, interpolate } from "remotion";
+import { accentA } from "../theme";
 
 export const CutFX: React.FC<{ variant: number }> = ({ variant }) => {
   const frame = useCurrentFrame();
@@ -16,7 +17,7 @@ export const CutFX: React.FC<{ variant: number }> = ({ variant }) => {
       <AbsoluteFill
         style={{
           background:
-            "linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,212,0,0.55) 45%, rgba(255,255,255,0.7) 50%, rgba(255,212,0,0.55) 55%, rgba(255,255,255,0) 100%)",
+            `linear-gradient(90deg, rgba(255,255,255,0) 0%, ${accentA(0.55)} 45%, rgba(255,255,255,0.7) 50%, ${accentA(0.55)} 55%, rgba(255,255,255,0) 100%)`,
           transform: `translateX(${(1 - k) * 100 - 50}%)`,
           opacity: k,
         }}

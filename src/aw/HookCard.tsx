@@ -14,7 +14,7 @@ import {
   Audio,
   staticFile,
 } from "remotion";
-import { FONT_DISPLAY } from "../theme";
+import { FONT_DISPLAY, ACCENT, accentA } from "../theme";
 
 export const HookCard: React.FC<{ text: string }> = ({ text }) => {
   const frame = useCurrentFrame();
@@ -57,7 +57,7 @@ export const HookCard: React.FC<{ text: string }> = ({ text }) => {
       <AbsoluteFill
         style={{
           background:
-            "radial-gradient(50% 50% at 50% 50%, rgba(255,212,0,0.12) 0%, rgba(0,0,0,0) 70%)",
+            `radial-gradient(50% 50% at 50% 50%, ${accentA(0.12)} 0%, rgba(0,0,0,0) 70%)`,
         }}
       />
       {/* Texto */}
@@ -73,7 +73,7 @@ export const HookCard: React.FC<{ text: string }> = ({ text }) => {
             fontFamily: FONT_DISPLAY,
             fontSize: 150,
             lineHeight: 0.98,
-            color: "#FFD400",
+            color: ACCENT,
             textTransform: "uppercase",
             textAlign: "center",
             letterSpacing: 1,

@@ -14,16 +14,25 @@ import { ChapterWipe } from "./aw/ChapterWipe";
 import { CutFX } from "./aw/CutFX";
 import { QuoteCard } from "./aw/QuoteCard";
 import { RankBadge } from "./aw/RankBadge";
+import { WhipPan } from "./aw/CutFX";
+import { VideoThemeProvider } from "./kit/VideoTheme";
+import { KitTrack } from "./kit/KitTrack";
+import type { KitItem, KitThemeInput } from "./kit/types";
+import { resolveKitTheme } from "./kit/themeCore";
 
 // Estilo dinámico (opt-in por vídeo): config.fx = true activa transiciones de capítulo, efectos de corte y sonido
 // "algorítmico" en los datos; config.cards = fichas de modelo/dato en capas (rejilla + coche recortado + textos).
-type Card = { name: string; lines: string[]; cut?: string; side?: "left" | "right"; fromSeconds: number; durationInSeconds: number };
+type Card = { name: string; lines: string[]; cut?: string; side?: "left" | "right"; mode?: "default" | "spec"; sub?: string; fromSeconds: number; durationInSeconds: number };
 
 export const CarVideo: React.FC = () => {
   const { shots, overlays, narrationSrc, musicSrc, fx = false, cards = [], lang = "es", badges = [] } = videoConfig as typeof videoConfig & { musicSrc?: string; fx?: boolean; cards?: Card[]; lang?: "es" | "en"; badges?: { rank: string; label: string; fromSeconds: number; durationInSeconds: number }[] };
   const pins = videoConfig.pins ?? [];
   const tags = videoConfig.tags ?? [];
   const chapters = videoConfig.chapters ?? [];
+  // MOTION KIT (opt-in): config.theme = { seed } y config.kit = overlays nuevos. Sin ellos, todo igual que antes.
+  const { kit = [], theme } = videoConfig as typeof videoConfig & { kit?: KitItem[]; theme?: KitThemeInput };
+  const kitTheme = theme ? resolveKitTheme(theme) : null;
+  const themedCuts = !!(kitTheme && fx && kitTheme.cuts);
 
   // Pista de b-roll: cada shot va detras del anterior (corte cada ~3s)
   let cursor = 0;
@@ -34,9 +43,15 @@ export const CarVideo: React.FC = () => {
     return (
       <React.Fragment key={`b${i}`}>
         <Sequence from={from} durationInFrames={dur}>
-          <Broll shot={shot} index={i} />
+          {themedCuts && i > 0 && i % 3 === 0 ? (
+            <WhipPan dir={i % 2 === 0 ? 1 : -1} frames={4} distance={120}>
+              <Broll shot={shot} index={i} />
+            </WhipPan>
+          ) : (
+            <Broll shot={shot} index={i} />
+          )}
         </Sequence>
-        {fx && i > 0 && (
+        {fx && !themedCuts && i > 0 && (
           <Sequence from={from} durationInFrames={8}>
             <CutFX variant={i} />
           </Sequence>
@@ -46,6 +61,7 @@ export const CarVideo: React.FC = () => {
   });
 
   return (
+    <VideoThemeProvider theme={theme}>
     <AbsoluteFill style={{ backgroundColor: "black" }}>
       {narrationSrc && <Audio src={staticFile(narrationSrc)} volume={1} />}
       {/* Musica de fondo del canal a ~-25 dB (0.056 lineal), en bucle, SOLO si
@@ -73,7 +89,7 @@ export const CarVideo: React.FC = () => {
       {/* PISTA 2a: fichas de modelo/dato en capas (rejilla + coche recortado + textos) */}
       {cards.map((c, i) => (
         <Sequence key={`c${i}`} from={Math.max(0, Math.round(c.fromSeconds * FPS))} durationInFrames={Math.max(1, Math.round(c.durationInSeconds * FPS))}>
-          <ModelCard name={c.name} lines={c.lines} cut={c.cut} side={c.side} />
+          <ModelCard name={c.name} lines={c.lines} cut={c.cut} side={c.side} mode={(c as Card).mode} sub={(c as Card).sub} />
         </Sequence>
       ))}
 
@@ -96,9 +112,12 @@ export const CarVideo: React.FC = () => {
         );
       })}
 
-      {/* transiciones de capítulo (estilo dinámico) */}
+      {/* MOTION KIT: chips y frases de impacto encima del clip */}
+      {kit.length > 0 && <KitTrack items={kit} fps={FPS} layer="over" />}
+
+      {/* transiciones de capítulo (estilo dinámico); si un RankSlam del kit abre ese capítulo, manda el RankSlam */}
       {fx &&
-        chapters.slice(1).map((c, i) => (
+        chapters.slice(1).map((c, i) => kit.some((k) => k.kind === "rankslam" && Math.abs(k.fromSeconds - c.fromSeconds) < 1.5) ? null : (
           <Sequence key={`w${i}`} from={Math.max(0, Math.round(c.fromSeconds * FPS))} durationInFrames={50}>
             <ChapterWipe n={i + 2} label={c.label} rank={(c as { rank?: string }).rank} lang={lang} />
           </Sequence>
@@ -120,6 +139,10 @@ export const CarVideo: React.FC = () => {
           </Sequence>
         );
       })}
+
+      {/* MOTION KIT: gráficos a pantalla completa (capa propia sobre fondo grafito, tapan el clip) */}
+      {kit.length > 0 && <KitTrack items={kit} fps={FPS} layer="full" />}
     </AbsoluteFill>
+    </VideoThemeProvider>
   );
 };

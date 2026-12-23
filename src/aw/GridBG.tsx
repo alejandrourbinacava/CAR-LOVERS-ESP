@@ -5,8 +5,16 @@
 import React from "react";
 import { AbsoluteFill, useCurrentFrame } from "remotion";
 import { accentA } from "../theme";
+import { PlainBG } from "../kit/primitives";
 
-export const GridBG: React.FC<{ speed?: number; glow?: string }> = ({ speed = 1, glow = accentA(0.10) }) => {
+// variant="plain" (motion kit): grafito con degradado diagonal, viñeta y línea de acento inferior
+// (el acento sale del VideoTheme del vídeo). Por defecto, la rejilla de siempre.
+export const GridBG: React.FC<{ speed?: number; glow?: string; variant?: "grid" | "plain" }> = ({ speed = 1, glow = accentA(0.10), variant = "grid" }) => {
+  if (variant === "plain") return <PlainBG />;
+  return <GridLayer speed={speed} glow={glow} />;
+};
+
+const GridLayer: React.FC<{ speed: number; glow: string }> = ({ speed, glow }) => {
   const frame = useCurrentFrame();
   const off = (frame * 1.1 * speed) % 90;
   const pulse = 0.75 + 0.25 * Math.sin(frame / 18);

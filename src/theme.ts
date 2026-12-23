@@ -6,6 +6,8 @@
 // ============================================================
 
 import { videoConfig } from "./config";
+import { resolveKitTheme } from "./kit/themeCore";
+import type { KitThemeInput } from "./kit/types";
 import { loadFont as loadAnton } from "@remotion/google-fonts/Anton";
 import { loadFont as loadInter } from "@remotion/google-fonts/Inter";
 import { loadFont as loadOswald } from "@remotion/google-fonts/Oswald";
@@ -29,8 +31,10 @@ export const FONT_LABEL = loadBarlow("normal", {
 // Montserrat cursiva extra-gorda: texto cinético amarillo de fichas y capítulos
 export const FONT_KINETIC = loadMontserrat("italic", { weights: ["800", "900"] }).fontFamily;
 
-// Acento por vídeo (cfg ACCENT -> videoConfig.accent); por defecto el amarillo firma
-export const ACCENT: string = ((videoConfig as unknown as { accent?: string }).accent) || "#FFD400";
+// Acento por vídeo (cfg ACCENT -> videoConfig.accent); si no hay ACCENT pero sí THEME (motion kit),
+// el acento sale de la semilla del tema para que todo el vídeo case; si no, el amarillo firma.
+const _vc = videoConfig as unknown as { accent?: string; theme?: KitThemeInput };
+export const ACCENT: string = _vc.accent || (_vc.theme ? resolveKitTheme(_vc.theme).accent : "") || "#FFD400";
 export const accentA = (a: number) => hexA(ACCENT, a);
 
 // Paleta unificada

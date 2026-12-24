@@ -4,8 +4,9 @@
 // horizontal, ráfaga radial y glitch RGB.
 // ============================================================
 import React from "react";
-import { AbsoluteFill, useCurrentFrame, interpolate } from "remotion";
+import { AbsoluteFill, useCurrentFrame, interpolate, useVideoConfig, Easing } from "remotion";
 import { accentA } from "../theme";
+import { MotionBlurX } from "../kit/primitives";
 
 export const CutFX: React.FC<{ variant: number }> = ({ variant }) => {
   const frame = useCurrentFrame();
@@ -40,4 +41,48 @@ export const CutFX: React.FC<{ variant: number }> = ({ variant }) => {
       <AbsoluteFill style={{ background: "rgba(0,220,255,0.30)", transform: `translateX(${-sh}px)` }} />
     </AbsoluteFill>
   );
+};
+
+// ------------------------------------------------------------
+// MOTION KIT (opt-in): envoltorios para el clip, no cambian CutFX.
+// ------------------------------------------------------------
+
+// Barrido rápido (whip-pan): el contenido entra desplazado `distance` px con desenfoque
+// de movimiento horizontal que se resuelve en `frames` fotogramas (y/o sale igual).
+export const WhipPan: React.FC<{ children: React.ReactNode; frames?: number; distance?: number; dir?: 1 | -1; mode?: "in" | "out" | "both"; blur?: number }> = ({
+  children,
+  frames = 4,
+  distance = 120,
+  dir = 1,
+  mode = "in",
+  blur = 26,
+}) => {
+  const frame = useCurrentFrame();
+  const { durationInFrames } = useVideoConfig();
+  const o = { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.out(Easing.cubic) } as const;
+  let x = 0;
+  let b = 0;
+  if (mode !== "out" && frame < frames) {
+    x = interpolate(frame, [0, frames], [dir * distance, 0], o);
+    b = interpolate(frame, [0, frames], [blur, 0], o);
+  }
+  const o0 = durationInFrames - frames;
+  if (mode !== "in" && frame >= o0) {
+    x = interpolate(frame, [o0, durationInFrames], [0, -dir * distance], { ...o, easing: Easing.in(Easing.cubic) });
+    b = interpolate(frame, [o0, durationInFrames], [0, blur], { ...o, easing: Easing.in(Easing.cubic) });
+  }
+  return (
+    <MotionBlurX amount={b} style={{ transform: `translateX(${x}px)` }}>
+      {children}
+    </MotionBlurX>
+  );
+};
+
+// Zoom de golpe (punch-zoom): escala 1 → `to` en `frames` fotogramas a partir de `at`;
+// con hold=false vuelve a 1 en 10 fotogramas.
+export const PunchZoom: React.FC<{ children: React.ReactNode; at?: number; frames?: number; to?: number; hold?: boolean }> = ({ children, at = 0, frames = 3, to = 1.08, hold = true }) => {
+  const frame = useCurrentFrame();
+  const up = interpolate(frame, [at, at + frames], [1, to], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.out(Easing.quad) });
+  const back = hold ? 0 : interpolate(frame, [at + frames + 4, at + frames + 14], [0, to - 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  return <AbsoluteFill style={{ transform: `scale(${up - back})` }}>{children}</AbsoluteFill>;
 };

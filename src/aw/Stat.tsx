@@ -19,7 +19,7 @@ import { FONT_DISPLAY, FONT_KICKER, ACCENT } from "../theme";
 
 // Cuenta hacia arriba cada numero del dato (no anima años tipo 2010).
 // es: 13.600 / 4,5 · en: 13,600 / 4.5
-const countUp = (value: string, progress: number, lang: "es" | "en" = "es"): string => {
+const countUp = (value: string, progress: number, lang: "es" | "en" | "fr" = "es"): string => {
   const T = lang === "en" ? "," : ".", D = lang === "en" ? "." : ",";
   const reT = lang === "en" ? /^\d{1,3}(,\d{3})+$/ : /^\d{1,3}(\.\d{3})+$/;
   const reD = lang === "en" ? /^\d+\.\d+$/ : /^\d+,\d+$/;
@@ -38,7 +38,7 @@ const countUp = (value: string, progress: number, lang: "es" | "en" = "es"): str
   });
 };
 
-export const Stat: React.FC<{ value: string; sub: string; algo?: boolean; lang?: "es" | "en" }> = ({
+export const Stat: React.FC<{ value: string; sub: string; algo?: boolean; lang?: "es" | "en" | "fr" }> = ({
   value,
   sub,
   algo = false,

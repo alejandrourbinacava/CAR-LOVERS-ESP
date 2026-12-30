@@ -12,13 +12,21 @@ import { AbsoluteFill, Audio, Img, Sequence, staticFile, useCurrentFrame, useVid
 import { GridBG } from "./GridBG";
 import { KText } from "./KText";
 import { FONT_KINETIC, FONT_UI, ACCENT } from "../theme";
+import { SpecSheet } from "../kit/SpecSheet";
 
 export const ModelCard: React.FC<{
   name: string;
   lines: string[];
   cut?: string; // PNG recortado (assets/cut/...)
   side?: "left" | "right"; // lado del coche (el texto va al contrario)
-}> = ({ name, lines, cut, side = "right" }) => {
+  mode?: "default" | "spec"; // "spec" = ficha de specs del motion kit (recorte + chips escalonados)
+  sub?: string; // solo modo spec: línea pequeña bajo el nombre
+}> = ({ name, lines, cut, side = "right", mode = "default", sub }) => {
+  if (mode === "spec") return <SpecSheet name={name} sub={sub} chips={lines} cut={cut} side={side} />;
+  return <ClassicCard name={name} lines={lines} cut={cut} side={side} />;
+};
+
+const ClassicCard: React.FC<{ name: string; lines: string[]; cut?: string; side: "left" | "right" }> = ({ name, lines, cut, side }) => {
   const frame = useCurrentFrame();
   const { fps, durationInFrames } = useVideoConfig();
   const dir = side === "right" ? 1 : -1;

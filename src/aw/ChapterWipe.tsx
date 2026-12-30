@@ -8,7 +8,7 @@ import { GridBG } from "./GridBG";
 import { KText } from "./KText";
 import { FONT_KINETIC, ACCENT } from "../theme";
 
-export const ChapterWipe: React.FC<{ n: number; label: string; rank?: string; lang?: "es" | "en" }> = ({ n, label, rank, lang = "es" }) => {
+export const ChapterWipe: React.FC<{ n: number; label: string; rank?: string; lang?: "es" | "en" | "fr" }> = ({ n, label, rank, lang = "es" }) => {
   const frame = useCurrentFrame();
   const { durationInFrames } = useVideoConfig();
   const inP = interpolate(frame, [0, 10], [0, 1], { extrapolateRight: "clamp" });
@@ -31,7 +31,7 @@ export const ChapterWipe: React.FC<{ n: number; label: string; rank?: string; la
             opacity: interpolate(frame, [6, 14], [0, 1], { extrapolateRight: "clamp" }),
           }}
         >
-          {rank ? "" : lang === "en" ? `CHAPTER ${n}` : `CAPÍTULO ${n}`}
+          {rank ? "" : lang === "en" ? `CHAPTER ${n}` : lang === "fr" ? `CHAPITRE ${n}` : `CAPÍTULO ${n}`}
         </div>
         {rank ? (
           <div
